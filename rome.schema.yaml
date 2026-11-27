@@ -44,7 +44,6 @@ engine:
     - key_binder                 # 按键绑定处理器，处理常用快捷键
     - speller                    # 拼写处理器，接收字母按键
     - punctuator                 # 标点处理器
-    - grammar                    # 语言模型处理器：基于上下文调整候选词权重
     - selector                   # 候选词选择处理器
     - navigator                  # 光标移动处理器
     - express_editor             # 表达式编辑器，支持回车确认等行为
@@ -351,9 +350,9 @@ key_binder:
 
 # -----------------------------------------------------------------------------
 # 语言模型配置 (Language Model)
-# 需确保 librime-octagram 插件已安装，并下载对应 .gram 文件至根据目录
+# Octagram 从 Rime 用户目录加载 init.sh 下载的万象 LTS 简体模型。
 # -----------------------------------------------------------------------------
 grammar:
-  language: zh-hans-t-essay-tgw   # 语言模型数据文件，使用三元模型 (tgw) 以获得更精准的上下文预测
+  language: wanxiang-lts-zh-hans
   collocation_max_length: 5     # 匹配上下文的最大长度（建议 3-5）
   collocation_min_length: 2     # 匹配上下文的最小长度（通常设为 2）

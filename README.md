@@ -1,12 +1,12 @@
 # 若木音
 
-若木音 (Rome) 是一套为 Rime 输入法深度定制的高性能全拼方案。它融合了 **白霜拼音** 的精准词库与 **雾凇拼音** 的功能特性，并引入了 **Octagram 三元语言模型** 与丰富的 **Lua 插件**，旨在为用户提供极其流畅、智能且现代化的中文输入体验。
+若木音 (Rome) 是一套 Rime 全拼方案，融合白霜和雾凇拼音词库，默认通过 Octagram 加载万象 LTS 简体语言模型，并使用 Lua 插件扩展输入功能。
 
 ## ✨ 功能特性
 
 ### 1. 核心优势
 - **多词库融合**：自动同步并整合 `rime-frost` 与 `rime-ice` 的核心词库、细胞词库及腾讯词库。
-- **智能预测 (Octagram)**：基于三元模型 (tgw) 的上下文关联预测，大幅提升长句首选率。
+- **整句输入**：万象 LTS 模型根据上下文为候选词组合评分。
 - **中英混输**：集成 `melt_eng` 英文方案，支持各种补全提示与自动大小写转换。
 - **极致纠错**：支持常见拼音换位（如 `hzi` -> `zhi`）与音节切分纠错。
 
@@ -54,7 +54,7 @@ git clone --depth 1 https://github.com/Orion-zhen/rome.git .
 ```
 
 ### 3. 运行初始化脚本
-本仓库提供了一个自动化的 `init.sh` 脚本，用于拉取外部词库、下载语言模型数据并优化配置。
+运行 `init.sh` 同步词库并下载默认模型：
 
 ```bash
 bash init.sh
@@ -62,8 +62,7 @@ bash init.sh
 
 > **脚本功能说明**：
 > - 拉取并同步白霜/雾凇最新词库。
-> - 下载 Octagram 二元/三元语言模型文件 (`.gram`)。
-> - 自动检测并将 `rome.schema.yaml` 升级为高性能的三元配置。
+> - 从[万象 LTS 发布页](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)下载 `wanxiang-lts-zh-hans.gram` 到 Rime 用户目录。若 `rome.custom.yaml` 仍指定旧的 `grammar/language`，移除该覆盖后再部署。
 
 ### 4. 重新部署
 点击输入法菜单中的 **“重新部署 / Deploy”** 按钮。等待部署完成后，即可开始使用。

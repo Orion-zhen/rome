@@ -1,64 +1,130 @@
-# Weasel settings
-# encoding: utf-8
-#
-# weasel[.custom].yaml 是小狼毫的前端配置文件，鼠须管对应 squirrel[.custom].yaml。
-# 各平台皮肤字段并不完全一致；从 squirrel 迁移时，需要按 Weasel 支持的字段名调整。
-#
-# 注意：
-# 1. 这个文件目前由 Weasel::UIStyleSettings 生成/维护，某些操作后可能会被重新排序。
-# 2. patch 里的键会覆写 build/weasel.yaml 中对应的默认值。
+config_version: 0.22
 
-customization:
-  distribution_code_name: Weasel
-  distribution_version: 0.17.4
-  generator: "Weasel::UIStyleSettings"
-  modified_time: "Tue Mar 24 09:28:54 2026"
-  rime_version: 1.13.1
-patch:
-  # 界面样式。这里的字段会直接覆写小狼毫前端的 style 配置。
+app_options:
+  cmd.exe:
+    ascii_mode: true
+  conhost.exe:
+    ascii_mode: true
+  firefox.exe:
+    inline_preedit: true
 
-  # 候选项排列方向：stacked | linear | tabled
-  "style/candidate_list_layout": linear
+show_notifications: true
 
-  # 亮色/暗色主题各自使用的配色方案。
-  "style/color_scheme": dusk_wyrm
-  "style/color_scheme_dark": solar_halo
+show_notifications_time: 1200
 
-  # 全局字体及大小。
-  "style/comment_font_face": "Microsoft YaHei UI"
-  "style/comment_font_point": 14
-  "style/font_face": "Microsoft YaHei UI"
-  "style/font_point": 15
-  "style/label_font_face": Consolas
-  "style/label_font_point": 15
+global_ascii: false
 
-  # 内嵌预编辑：true 为单行，false 为双行/分离显示。
-  "style/inline_preedit": true
+style:
+  antialias_mode: default
+  ascii_tip_follow_cursor: false
+  candidate_abbreviate_length: 0
+  click_to_capture: false
+  color_scheme: celestial_gleam
+  color_scheme_dark: starplume
+  comment_font_face: "Microsoft YaHei UI"
+  comment_font_point: 14
+  display_tray_icon: false
+  font_face: "Microsoft YaHei UI"
+  font_point: 15
+  fullscreen: false
+  horizontal: true
+  hover_type: none
+  inline_preedit: true
+  label_font_face: Consolas
+  label_font_point: 15
+  label_format: "%s."
+  layout:
+    align_type: center
+    baseline: 0
+    border_width: 1
+    candidate_spacing: 20
+    corner_radius: 10
+    hilite_padding: 2
+    hilite_padding_x: 8
+    hilite_padding_y: 5
+    hilite_spacing: 4
+    linespacing: 0
+    margin_x: 11
+    margin_y: 8
+    max_height: 0
+    max_width: 0
+    min_height: 0
+    min_width: 160
+    round_corner: 10
+    shadow_offset_x: 4
+    shadow_offset_y: 4
+    shadow_radius: 0
+    spacing: 10
+  mark_text: ""
+  paging_on_scroll: false
+  preedit_type: composition
+  vertical_auto_reverse: false
+  vertical_text: false
+  vertical_text_left_to_right: false
+  vertical_text_with_wrap: false
 
-  # 面板布局参数。Weasel 使用 style/layout/*，而不是 squirrel.yaml 里的扁平 style 键。
-  # round_corner 与 corner_radius 保持一致更稳妥。
-  "style/layout/corner_radius": 10
-  "style/layout/round_corner": 10
-  # 预编辑与候选区之间的间距。
-  "style/layout/spacing": 10
-
-  # 下面是配色预设。
-  "preset_color_schemes/solar_halo":
-    alpha: 0.95
-    author: "Orion-zhen @ https://github.com/Orion-zhen"
-    back_color: 0xE6F9FF
-    border_color: 0x37AFD4
-    candidate_text_color: 0x1A3D5A
-    comment_text_color: 0x9A1A3D5A
-    hilited_candidate_back_color: 0xA6E4FF
-    hilited_candidate_label_color: 0x000000
-    hilited_candidate_text_color: 0x000000
-    hilited_comment_text_color: 0x9A000000
+preset_color_schemes:
+  android:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x99731c
+    border_color: 0x99731c
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x99731c
+    hilited_candidate_back_color: 0x50c4a8
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0x50c4a8
+    label_color: 0xc18835
+    name: "安卓／Android"
+    text_color: 0xffffff
+  aqua:
+    author: "佛振 <chen.sst@gmail.com>"
+    back_color: 0xeeeceeee
+    candidate_text_color: 0x000000
+    comment_text_color: 0x5a5a5a
+    hilited_candidate_back_color: 0xeefa3a0a
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xfcac9d
     hilited_text_color: 0x000000
-    name: "浮光染木"
-    text_color: 0x1A3D5A
-    translucency: true
-  "preset_color_schemes/celestial_gleam":
+    name: "碧水／Aqua"
+    text_color: 0x606060
+  azure:
+    author: "佛振 <chen.sst@gmail.com>"
+    back_color: 0xee8b4e01
+    candidate_text_color: 0xffeacc
+    comment_text_color: 0xc69664
+    hilited_candidate_back_color: 0x00000000
+    hilited_candidate_text_color: 0x7ffeff
+    hilited_text_color: 0xffeacc
+    name: "青天／Azure"
+    text_color: 0xcfa677
+  brasil:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x559311
+    border_color: 0x559311
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x7d3617
+    hilited_candidate_back_color: 0x16c7f7
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0xffffff
+    name: "笆悉／Brasil"
+    text_color: 0xffffff
+  brisk:
+    author: "skoj <skoj@qq.com>"
+    back_color: 0xffffff
+    border_color: 0x333333
+    candidate_text_color: 0x575757
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0xffffff
+    hilited_candidate_text_color: 0x2238dc
+    hilited_text_color: 0x2238dc
+    name: "輕盈／Brisk"
+    text_color: 0x2238dc
+  celestial_gleam:
     alpha: 0.95
     author: "Orion-zhen @ https://github.com/Orion-zhen"
     back_color: 0xFFF7E8
@@ -73,7 +139,7 @@ patch:
     name: "青冥初照"
     text_color: 0x524A2C
     translucency: true
-  "preset_color_schemes/chariot_light":
+  chariot_light:
     alpha: 0.95
     author: "Orion-zhen @ https://github.com/Orion-zhen"
     back_color: 0xD4F2FF
@@ -89,22 +155,69 @@ patch:
     name: "曦和驭枝"
     text_color: 0x0A2C4A
     translucency: true
-  "preset_color_schemes/jade_canopy":
-    alpha: 0.95
-    author: "Orion-zhen @ https://github.com/Orion-zhen"
-    back_color: 0xF5F9F0
-    border_color: 0xA8B87A
-    candidate_text_color: 0x333D1E
-    comment_text_color: 0x9A333D1E
-    hilited_candidate_back_color: 0xC8E0B8
-    hilited_candidate_label_color: 0x000000
-    hilited_candidate_text_color: 0x000000
-    hilited_comment_text_color: 0x9A000000
+  clean_white:
+    author: "Chongyu Zhu <lembacon@gmail.com>, based on 搜狗「简约白」"
+    back_color: 0xeeeeee
+    candidate_text_color: 0x000000
+    comment_text_color: 0x808080
+    hilited_candidate_back_color: 0xeeeeee
+    hilited_candidate_label_color: 0xa0c98915
+    hilited_candidate_text_color: 0xc98915
     hilited_text_color: 0x000000
-    name: "悬圃流华"
-    text_color: 0x333D1E
-    translucency: true
-  "preset_color_schemes/dusk_wyrm":
+    label_color: 0x888888
+    name: "简约白／Clean White"
+    text_color: 0x808080
+  cool_breeze:
+    author: "skoj <skoj@qq.com>"
+    back_color: 0xFFFBFB
+    border_color: 0xFFAAAA
+    candidate_text_color: 0x009100
+    hilited_back_color: 0xFFFBFB
+    hilited_candidate_back_color: 0xFFD6AC
+    hilited_candidate_text_color: 0x6F003A
+    hilited_text_color: 0x0000CE
+    name: "清風／Cool Breeze"
+    text_color: 0x0000FF
+  dark_temple:
+    author: "佛振 <chen.sst@gmail.com>, based on ir_black"
+    back_color: 0x222222
+    candidate_text_color: 0xd8e3e6
+    comment_text_color: 0x606cff
+    hilited_back_color: 0x222222
+    hilited_candidate_back_color: 0x10000000
+    hilited_candidate_text_color: 0x92f6da
+    hilited_text_color: 0xffcf9a
+    name: "暗堂／Dark Temple"
+    text_color: 0x92f6da
+  doraemon:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xffffff
+    border_color: 0xe89f00
+    candidate_text_color: 0xe89f00
+    comment_text_color: 0xe89f00
+    hilited_back_color: 0x1200e5
+    hilited_candidate_back_color: 0xe89f00
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0xe89f00
+    name: "銅鑼衛門／Doraemon"
+    text_color: 0x1200e5
+  dota_2:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x120f10
+    border_color: 0x120f10
+    candidate_text_color: 0x5c758f
+    comment_text_color: 0x5c758f
+    hilited_back_color: 0x120f10
+    hilited_candidate_back_color: 0x1841dd
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0x1841dd
+    label_color: 0x5c758f
+    name: "DOTA 2"
+    text_color: 0xffffff
+  dusk_wyrm:
     alpha: 0.95
     author: "Orion-zhen @ https://github.com/Orion-zhen"
     back_color: 0x2C1E1A
@@ -120,39 +233,21 @@ patch:
     name: "烛龙息影"
     text_color: 0xA6D8E6
     translucency: true
-  "preset_color_schemes/starplume":
-    alpha: 0.95
-    author: "Orion-zhen @ https://github.com/Orion-zhen"
-    back_color: 0x382A25
-    border_color: 0xA38F7D
-    candidate_text_color: 0xFFFFFF
-    comment_text_color: 0x9AFFFFFF
-    hilited_candidate_back_color: 0x6A564C
-    hilited_candidate_label_color: 0xE0D9D1
-    hilited_candidate_text_color: 0xE0D9D1
-    hilited_comment_text_color: 0x9AE0D9D1
-    hilited_text_color: 0xE0D9D1
-    label_color: 0xBDB8B6
-    name: "玄枵栖羽"
-    text_color: 0xE0D9D1
-    translucency: true
-  "preset_color_schemes/nethershade":
-    alpha: 0.95
-    author: "Orion-zhen @ https://github.com/Orion-zhen"
-    back_color: 0x1E2A1E
-    border_color: 0x4A725A
-    candidate_text_color: 0xA8D8C8
-    comment_text_color: 0x9AA8D8C8
-    hilited_candidate_back_color: 0x3A5A3A
-    hilited_candidate_label_color: 0xFFFFFF
-    hilited_candidate_text_color: 0xFFFFFF
-    hilited_comment_text_color: 0x9AFFFFFF
-    hilited_text_color: 0xFFFFFF
-    label_color: 0x7A9E8F
-    name: "幽都扶荫"
-    text_color: 0xFFFFFF
-    translucency: true
-  "preset_color_schemes/emberfall":
+  dust:
+    author: "Superoutman <asticosmo@gmail.com>"
+    back_color: 0xeeffffff
+    border_color: 0xE0B693
+    candidate_text_color: 0x555555
+    comment_text_color: 0x999999
+    hilited_candidate_back_color: 0xfff0e4
+    hilited_candidate_label_color: 0x555555
+    hilited_candidate_text_color: 0x000000
+    hilited_comment_text_color: 0x9e9e9e
+    hilited_text_color: 0x9e9e9e
+    label_color: 0xcbcbcb
+    name: "浮尘／Dust"
+    text_color: 0x424242
+  emberfall:
     alpha: 0.95
     author: "Orion-zhen @ https://github.com/Orion-zhen"
     back_color: 0x1A1A2C
@@ -168,65 +263,49 @@ patch:
     name: "崦嵫余烬"
     text_color: 0xFFFFFF
     translucency: true
-  "preset_color_schemes/aqua":
-    author: "佛振 <chen.sst@gmail.com>"
-    back_color: 0xeeeceeee
-    candidate_text_color: 0x000000
-    comment_text_color: 0x5a5a5a
-    hilited_candidate_back_color: 0xeefa3a0a
+  espagna:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x230dc3
+    border_color: 0x230dc3
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x2cb5f7
+    hilited_candidate_back_color: 0x2cb5f7
     hilited_candidate_text_color: 0xffffff
-    hilited_comment_text_color: 0xfcac9d
-    hilited_text_color: 0x000000
-    name: "碧水／Aqua"
-    text_color: 0x606060
-  "preset_color_schemes/azure":
-    author: "佛振 <chen.sst@gmail.com>"
-    back_color: 0xee8b4e01
-    candidate_text_color: 0xffeacc
-    comment_text_color: 0xc69664
-    hilited_candidate_back_color: 0x00000000
-    hilited_candidate_text_color: 0x7ffeff
-    hilited_text_color: 0xffeacc
-    name: "青天／Azure"
-    text_color: 0xcfa677
-  "preset_color_schemes/clean_white":
-    author: "Chongyu Zhu <lembacon@gmail.com>, based on 搜狗「简约白」"
-    back_color: 0xeeeeee
-    candidate_text_color: 0x000000
-    comment_text_color: 0x808080
-    hilited_candidate_back_color: 0xeeeeee
-    hilited_candidate_label_color: 0xa0c98915
-    hilited_candidate_text_color: 0xc98915
-    hilited_text_color: 0x000000
-    label_color: 0x888888
-    name: "简约白／Clean White"
-    text_color: 0x808080
-  "preset_color_schemes/dark_temple":
-    author: "佛振 <chen.sst@gmail.com>, based on ir_black"
-    back_color: 0x222222
-    candidate_text_color: 0xd8e3e6
-    comment_text_color: 0x606cff
-    hilited_back_color: 0x222222
-    hilited_candidate_back_color: 0x10000000
-    hilited_candidate_text_color: 0x92f6da
-    hilited_text_color: 0xffcf9a
-    name: "暗堂／Dark Temple"
-    text_color: 0x92f6da
-  "preset_color_schemes/dust":
-    author: "Superoutman <asticosmo@gmail.com>"
-    back_color: 0xeeffffff
-    border_color: 0xE0B693
-    candidate_text_color: 0x555555
-    comment_text_color: 0x999999
-    hilited_candidate_back_color: 0xfff0e4
-    hilited_candidate_label_color: 0x555555
-    hilited_candidate_text_color: 0x000000
-    hilited_comment_text_color: 0x9e9e9e
-    hilited_text_color: 0x9e9e9e
-    label_color: 0xcbcbcb
-    name: "浮尘／Dust"
-    text_color: 0x424242
-  "preset_color_schemes/google":
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0xffffff
+    name: "埃斯巴尼亞／España"
+    text_color: 0xffffff
+  flypy:
+    author: "Pal.lxk <Pal.lxk@gmail.com>"
+    back_color: 0xffffff
+    border_color: 0xc6c6c6
+    candidate_text_color: 0xff8000
+    comment_text_color: 0xff8000
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0xffffff
+    hilited_candidate_text_color: 0x0000b0
+    hilited_comment_text_color: 0x0000b0
+    hilited_text_color: 0xff8000
+    label_color: 0xff8000
+    name: "小鹤飞扬／flypy"
+    text_color: 0x000000
+  gholabok:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x2939e8
+    border_color: 0x2939e8
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x437b00
+    hilited_candidate_back_color: 0x3d6ded
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0xffffff
+    name: "胡蘿菔／Gholabok"
+    text_color: 0xffffff
+  google:
     author: "skoj <skoj@qq.com>"
     back_color: 0xFFFFFF
     border_color: 0xE2E2E2
@@ -239,7 +318,21 @@ patch:
     hilited_text_color: 0x000000
     name: "谷歌／Google"
     text_color: 0x666666
-  "preset_color_schemes/ink":
+  google_plus:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xffffff
+    border_color: 0x394bdd
+    candidate_text_color: 0x394bdd
+    comment_text_color: 0xcac9c8
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0x394bdd
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0x394bdd
+    label_color: 0xcac9c8
+    name: "Google+"
+    text_color: 0xcac9c8
+  ink:
     author: "佛振 <chen.sst@gmail.com>"
     back_color: 0xeeffffff
     candidate_text_color: 0x000000
@@ -250,7 +343,50 @@ patch:
     hilited_text_color: 0x000000
     name: "墨池／Ink"
     text_color: 0x5a5a5a
-  "preset_color_schemes/lost_temple":
+  jade_canopy:
+    alpha: 0.95
+    author: "Orion-zhen @ https://github.com/Orion-zhen"
+    back_color: 0xF5F9F0
+    border_color: 0xA8B87A
+    candidate_text_color: 0x333D1E
+    comment_text_color: 0x9A333D1E
+    hilited_candidate_back_color: 0xC8E0B8
+    hilited_candidate_label_color: 0x000000
+    hilited_candidate_text_color: 0x000000
+    hilited_comment_text_color: 0x9A000000
+    hilited_text_color: 0x000000
+    name: "悬圃流华"
+    text_color: 0x333D1E
+    translucency: true
+  kuma_shuzboz:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x2db6f8
+    border_color: 0x2db6f8
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0x000000
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0x2db6f8
+    label_color: 0xffffff
+    name: "熊出沒／Kuma Shuzboz"
+    text_color: 0x000000
+  kuon:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x70b33e
+    border_color: 0x70b33e
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0xffffff
+    hilited_candidate_text_color: 0x70b33e
+    hilited_comment_text_color: 0x70b33e
+    hilited_text_color: 0x70b33e
+    label_color: 0xffffff
+    name: "琨／Kuon"
+    text_color: 0xffffff
+  lost_temple:
     author: "佛振 <chen.sst@gmail.com>, based on ir_black"
     back_color: 0xee303030
     comment_text_color: 0xbb82e6ca
@@ -260,7 +396,7 @@ patch:
     hilited_text_color: 0x82e6ca
     name: "孤寺／Lost Temple"
     text_color: 0xe8f3f6
-  "preset_color_schemes/luna":
+  luna:
     author: "佛振 <chen.sst@gmail.com>"
     back_color: 0xdd000000
     candidate_text_color: 0xeceeee
@@ -271,7 +407,36 @@ patch:
     hilited_text_color: 0x7fffff
     name: "明月／Luna"
     text_color: 0xa5a5a5
-  "preset_color_schemes/mint_dark_blue":
+  macau:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x81a300
+    border_color: 0x81a300
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x00d9ff
+    hilited_candidate_back_color: 0xffffff
+    hilited_candidate_text_color: 0x00d9ff
+    hilited_comment_text_color: 0x00d9ff
+    hilited_text_color: 0xffffff
+    label_color: 0xffffff
+    name: "澳門／Macau"
+    text_color: 0x00d9ff
+  metroblue:
+    author: "Prcuvu <prcuvu@gmail.com>"
+    back_color: 0xffffff
+    border_color: 0xd77800
+    candidate_text_color: 0x000000
+    comment_text_color: 0x000000
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0xd77800
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_label_color: 0xffffff
+    hilited_text_color: 0x000000
+    label_color: 0x838383
+    name: "现代蓝／Metro Blue"
+    text_color: 0x000000
+  mint_dark_blue:
     alpha: 1
     author: "Mintimate <\"Mintimate's Blog\">"
     back_color: 0x424242
@@ -288,7 +453,7 @@ patch:
     shadow_size: 0
     text_color: 0x6495ed
     translucency: true
-  "preset_color_schemes/mint_dark_green":
+  mint_dark_green:
     author: "Mintimate <\"Mintimate's Blog\">"
     back_color: 0x323232
     candidate_text_color: 0xE8E8E8
@@ -303,7 +468,7 @@ patch:
     name: "碧月青／Mint Dark Green"
     text_color: 0x83C81C
     translucency: true
-  "preset_color_schemes/mint_light_blue":
+  mint_light_blue:
     alpha: 1
     author: "Mintimate <\"Mintimate's Blog\">"
     back_color: 0xefefef
@@ -320,7 +485,7 @@ patch:
     shadow_size: 0
     text_color: 0x6495ed
     translucency: true
-  "preset_color_schemes/mint_light_green":
+  mint_light_green:
     author: "Mintimate <\"Mintimate's Blog\">"
     back_color: 0xEFEFEF
     candidate_text_color: 0x323232
@@ -335,7 +500,63 @@ patch:
     name: "碧皓青／Mint Light Green"
     text_color: 0x7BAE4F
     translucency: true
-  "preset_color_schemes/psionics":
+  modern_warfare:
+    author: P1461
+    back_color: 0x0a1b0d
+    border_color: 0x4bad83
+    candidate_text_color: 0xabfedc
+    comment_text_color: 0xfcfdfb
+    hilited_back_color: 0x030e06
+    hilited_candidate_back_color: 0x676f63
+    hilited_candidate_text_color: 0xabfedc
+    hilited_text_color: 0xfbfdfc
+    name: "現代戰爭／Modern Warfare"
+    text_color: 0x14bc70
+  nba:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xb76a00
+    border_color: 0xb76a00
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0x541ed7
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0x541ed7
+    label_color: 0xffffff
+    name: NBA
+    text_color: 0xffffff
+  nethershade:
+    alpha: 0.95
+    author: "Orion-zhen @ https://github.com/Orion-zhen"
+    back_color: 0x1E2A1E
+    border_color: 0x4A725A
+    candidate_text_color: 0xA8D8C8
+    comment_text_color: 0x9AA8D8C8
+    hilited_candidate_back_color: 0x3A5A3A
+    hilited_candidate_label_color: 0xFFFFFF
+    hilited_candidate_text_color: 0xFFFFFF
+    hilited_comment_text_color: 0x9AFFFFFF
+    hilited_text_color: 0xFFFFFF
+    label_color: 0x7A9E8F
+    name: "幽都扶荫"
+    text_color: 0xFFFFFF
+    translucency: true
+  ps4:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x000000
+    border_color: 0x000000
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x575759
+    hilited_candidate_back_color: 0xe89f00
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0xffffff
+    name: "遊驛四／PS4"
+    text_color: 0xffffff
+  psionics:
     author: "雨過之後、佛振"
     back_color: 0x444444
     candidate_text_color: 0xeeeeee
@@ -348,7 +569,7 @@ patch:
     hilited_text_color: 0xeeeeee
     name: "幽能／Psionics"
     text_color: 0xc2c2c2
-  "preset_color_schemes/purity_of_essence":
+  purity_of_essence:
     author: "佛振"
     back_color: 0xfafafa
     candidate_text_color: 0x000000
@@ -358,7 +579,7 @@ patch:
     hilited_text_color: 0x000000
     name: "純粹的本質／Purity of Essence"
     text_color: 0x2c2ccc
-  "preset_color_schemes/purity_of_form":
+  purity_of_form:
     author: "雨過之後、佛振"
     back_color: 0x444444
     candidate_text_color: 0xeeeeee
@@ -368,7 +589,64 @@ patch:
     hilited_text_color: 0xeeeeee
     name: "純粹的形式／Purity of Form"
     text_color: 0xc2c2c2
-  "preset_color_schemes/solarized_dark":
+  skype:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xefad00
+    border_color: 0xefad00
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0xffffff
+    hilited_candidate_text_color: 0xefad00
+    hilited_comment_text_color: 0xefad00
+    hilited_text_color: 0xefad00
+    label_color: 0xffffff
+    name: "斯蓋普／Skype"
+    text_color: 0xffffff
+  smurfs:
+    author: "skoj <skoj@qq.com>"
+    back_color: 0xbf7817
+    border_color: 0xf5ede0
+    candidate_text_color: 0xf6f6f6
+    comment_text_color: 0xf6f6f6
+    hilited_back_color: 0xbf7817
+    hilited_candidate_back_color: 0xdbbc6d
+    hilited_candidate_text_color: 0xf6f6f6
+    hilited_comment_text_color: 0xf6f6f6
+    hilited_text_color: 0xdbbc6d
+    label_color: 0xbf7817
+    name: "藍精靈／Smurfs"
+    text_color: 0xffffff
+  so_young:
+    author: "五磅兔 <zcunlin@foxmail.com>"
+    back_color: 0xe3f6fd
+    border_color: 0xd5e8ee
+    candidate_text_color: 0x837b65
+    comment_text_color: 0xd28b26
+    hilited_back_color: 0xd5e8ee
+    hilited_candidate_back_color: 0x98a12a
+    hilited_candidate_text_color: 0xd5e8ee
+    hilited_comment_text_color: 0xd5e8ee
+    hilited_text_color: 0x969483
+    label_color: 0xa1a193
+    name: "致青春／So Young"
+    text_color: 0x8236d3
+  solar_halo:
+    alpha: 0.95
+    author: "Orion-zhen @ https://github.com/Orion-zhen"
+    back_color: 0xE6F9FF
+    border_color: 0x37AFD4
+    candidate_text_color: 0x1A3D5A
+    comment_text_color: 0x9A1A3D5A
+    hilited_candidate_back_color: 0xA6E4FF
+    hilited_candidate_label_color: 0x000000
+    hilited_candidate_text_color: 0x000000
+    hilited_comment_text_color: 0x9A000000
+    hilited_text_color: 0x000000
+    name: "浮光染木"
+    text_color: 0x1A3D5A
+    translucency: true
+  solarized_dark:
     author: "雪齋 <lyc20041@gmail.com>"
     back_color: 0xF0352A0A
     border_color: 0x2A1F00
@@ -384,7 +662,7 @@ patch:
     name: "曬經・月／Solarized Dark"
     preedit_back_color: 0xD7E8ED
     text_color: 0x756E5D
-  "preset_color_schemes/solarized_rock":
+  solarized_rock:
     author: "Aben <tntaben@gmail.com>, based on Ethan Schoonover's Solarized color scheme"
     back_color: 0x362b00
     border_color: 0x362b00
@@ -396,7 +674,7 @@ patch:
     hilited_text_color: 0x98a12a
     name: "曬經石／Solarized Rock"
     text_color: 0x8236d3
-  "preset_color_schemes/starcraft":
+  starcraft:
     author: "Contralisk <contralisk@gmail.com>, original artwork by Blizzard Entertainment"
     back_color: 0xee000000
     border_color: 0x1010a0
@@ -409,3 +687,103 @@ patch:
     hilited_text_color: 0xfecb96
     name: "星際我爭霸／StarCraft"
     text_color: 0xccaa88
+  starcraft_ii:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x29190a
+    border_color: 0x534b46
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0x17100a
+    hilited_candidate_back_color: 0xefad1e
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0xffffff
+    name: "星際爭霸Ⅱ／StarCraft Ⅱ"
+    text_color: 0xffffff
+  starplume:
+    alpha: 0.95
+    author: "Orion-zhen @ https://github.com/Orion-zhen"
+    back_color: 0x382A25
+    border_color: 0xA38F7D
+    candidate_text_color: 0xFFFFFF
+    comment_text_color: 0x9AFFFFFF
+    hilited_candidate_back_color: 0x6A564C
+    hilited_candidate_label_color: 0xE0D9D1
+    hilited_candidate_text_color: 0xE0D9D1
+    hilited_comment_text_color: 0x9AE0D9D1
+    hilited_text_color: 0xE0D9D1
+    label_color: 0xBDB8B6
+    name: "玄枵栖羽"
+    text_color: 0xE0D9D1
+    translucency: true
+  steam:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0x141617
+    border_color: 0x353638
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xa7a7a9
+    hilited_back_color: 0x141617
+    hilited_candidate_back_color: 0x594231
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xa7a7a9
+    hilited_text_color: 0xc9cfd1
+    label_color: 0xffffff
+    name: Steam
+    text_color: 0xcd8c52
+  tintin:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xd99500
+    border_color: 0xd99500
+    candidate_text_color: 0xffffff
+    comment_text_color: 0xffffff
+    hilited_back_color: 0xd99500
+    hilited_candidate_back_color: 0x2164f1
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xf7d891
+    label_color: 0xffffff
+    name: "丁丁／ Tintin"
+    text_color: 0xffffff
+  wii:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xefefef
+    border_color: 0xefefef
+    candidate_text_color: 0x575759
+    comment_text_color: 0xcac9c8
+    hilited_back_color: 0xefefef
+    hilited_candidate_back_color: 0xffcc33
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffcc33
+    label_color: 0xcac9c8
+    name: Wii
+    text_color: 0x575759
+  xbox_silver:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xefeeee
+    border_color: 0xefeeee
+    candidate_text_color: 0x1fc28d
+    comment_text_color: 0x1fc28d
+    hilited_back_color: 0x5bf0b5
+    hilited_candidate_back_color: 0x448c28
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0xffffff
+    label_color: 0x5bf0b5
+    name: "銀色叉盒／Xbox Silver"
+    text_color: 0x1fc28d
+  youtube:
+    author: "Patricivs <ipatrickmac@me.com>"
+    back_color: 0xdedede
+    border_color: 0xdedede
+    candidate_text_color: 0x000000
+    comment_text_color: 0x000000
+    hilited_back_color: 0xffffff
+    hilited_candidate_back_color: 0x230dc3
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+    hilited_text_color: 0x230dc3
+    label_color: 0x000000
+    name: YouTube
+    text_color: 0x000000
